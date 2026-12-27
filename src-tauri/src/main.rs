@@ -1,4 +1,8 @@
+mod cost;
+mod agents;
 mod network;
+mod quit;
+mod usage;
 
 use std::collections::{HashMap, HashSet};
 use std::process::Command;
@@ -119,7 +123,7 @@ fn notify(l: &Listener, limit: Duration) {
         .args(["-e", "on run argv"])
         .args([
             "-e",
-            "display notification (item 1 of argv) with title \"Port Killer\"",
+            "display notification (item 1 of argv) with title \"AgentMeter\"",
         ])
         .args(["-e", "end run"])
         .arg(message)
@@ -269,6 +273,9 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             list_listeners,
+            agents::list_agents,
+            usage::token_usage,
+            quit::desktop_app,
             list_connections,
             stop_listener,
             network::list_tunnels,
@@ -276,7 +283,7 @@ fn main() {
             network::server_report
         ])
         .run(tauri::generate_context!())
-        .expect("failed to run Port Killer");
+        .expect("failed to run AgentMeter");
 }
 
 #[cfg(test)]
@@ -335,4 +342,23 @@ mod tests {
     fn skips_unparseable_addresses() {
         assert!(parse("p20\ncnode\nnnoport\nn*:*\n").is_empty());
     }
+}
+
+#[test]
+#[ignore = "requires a running Codex client with TCP activity"]
+fn live_agent_connection() {
+    let tools = agents::list_agents().unwrap();
+    let connections = list_connections().unwrap();
+    let rows = serde_json::to_value(tools).unwrap();
+    let matches = connections
+        .iter()
+        .filter(|c| {
+            rows.as_array()
+                .unwrap()
+                .iter()
+                .any(|r| r["name"] == "Codex" && r["pid"] == c.pid)
+        })
+        .count();
+    println!("Matched {matches} live Codex sockets");
+    assert!(matches > 0);
 }

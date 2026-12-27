@@ -1,5 +1,5 @@
 {
-  "name": "port-killer",
+  "name": "agentmeter",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -9,7 +9,10 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "tauri": "tauri"
   },
-  "dependencies": { "@tauri-apps/api": "^2" },
+  "dependencies": {
+    "@lucide/svelte": "^1.96.0",
+    "@tauri-apps/api": "^2"
+  },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "@tauri-apps/cli": "^2",

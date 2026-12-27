@@ -1,0 +1,292 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #151b23;
+  --line: #30363d;
+  --muted: #9198a1;
+  --text: #f0f6fc;
+  --red: #ff7b72;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--bg);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1 {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  border: 1px solid #3d444d;
+  border-radius: 6px;
+  background: #212830;
+  padding: 6px 11px;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+button:hover {
+  background: #2a313c;
+  border-color: #59636e;
+}
+button:disabled {
+  opacity: 0.55;
+}
+input {
+  background: var(--bg);
+}
+input::placeholder,
+small {
+  color: var(--muted);
+}
+code {
+  font: 12px var(--mono);
+}
+:focus-visible {
+  outline: 2px solid #adbac7;
+  outline-offset: 2px;
+}
+.shell {
+  --pad: clamp(16px, 3.8vw, 48px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+aside {
+  background: #010409;
+  border-bottom: 1px solid var(--line);
+}
+.top,
+nav,
+main {
+  width: 100%;
+  max-width: 1190px;
+  margin-inline: auto;
+  padding: 0 var(--pad);
+}
+.top,
+.brand,
+nav,
+.heading,
+.actions,
+label {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: 59px;
+  gap: 14px;
+}
+.brand {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+  gap: 10px;
+}
+.mode {
+  margin-left: auto;
+  color: #b1bac4;
+  font-size: 12px;
+}
+.switch {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+nav {
+  gap: 10px;
+}
+nav button {
+  position: relative;
+  background: none;
+  border: 0;
+  color: #b1bac4;
+  height: 40px;
+  padding: 0 12px;
+  gap: 8px;
+  font-size: 14px;
+}
+nav button:hover {
+  background: #151b23;
+}
+nav button svg {
+  color: #9198a1;
+}
+nav .active {
+  color: var(--text);
+  font-weight: 600;
+}
+nav .active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  background: #e6edf3;
+  height: 2px;
+}
+nav small {
+  border-radius: 16px;
+  background: #21262d;
+  color: #c9d1d9;
+  padding: 1px 6px;
+}
+main {
+  overflow: auto;
+  padding-bottom: 36px;
+}
+.heading {
+  margin: 24px 0 18px;
+  justify-content: space-between;
+  gap: 12px;
+}
+h1 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.45px;
+}
+.heading label {
+  padding: 0 10px;
+  gap: 8px;
+  width: min(48%, 360px);
+  background: #010409;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+}
+.heading input {
+  padding: 8px 0;
+  flex: 1;
+  border: none;
+  font-size: 13px;
+  background: none;
+  color: var(--text);
+}
+.heading input:focus {
+  outline: none;
+}
+.heading label:focus-within {
+  border-color: var(--muted);
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.row {
+  display: grid;
+  grid-template-columns: 26px 9% 1fr 12% 19% 160px;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+}
+.row + .row {
+  border-top: 1px solid #252b33;
+}
+.row:not(.columns):hover {
+  background: #151b23;
+}
+.columns {
+  background: var(--panel);
+  color: #b1bac4;
+  font-size: 12px;
+  font-weight: 500;
+}
+.actions {
+  justify-content: flex-end;
+  gap: 7px;
+}
+.row button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.row .pin {
+  padding: 4px;
+  background: none;
+  border: none;
+  color: #6e7681;
+}
+.pin.pinned,
+.pin:hover {
+  color: white;
+}
+.pinned svg {
+  fill: currentColor;
+}
+.port {
+  font-size: 14px;
+  font-weight: 600;
+}
+.process,
+.address {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.process strong {
+  font-weight: 500;
+}
+.process small {
+  display: none;
+}
+.pid,
+.address {
+  color: #adb6bf;
+}
+.danger {
+  background: none;
+  color: #c9d1d9;
+}
+.danger:hover,
+.bad {
+  color: var(--red);
+}
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+}
+@media (max-width: 730px) {
+  .row {
+    grid-template-columns: 22px 52px 1fr 145px;
+    padding: 10px;
+  }
+  .pid,
+  .address {
+    display: none;
+  }
+  .process small {
+    display: block;
+    margin-top: 3px;
+  }
+  nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .heading label {
+    width: 54%;
+  }
+  h1 {
+    font-size: 19px;
+  }
+}
