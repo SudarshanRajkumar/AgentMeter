@@ -135,25 +135,32 @@ export function client(demo: boolean): Request {
       case "list_agents":
         return tools.map((a, i) => ({ ...a, cpu: wave(i) * [17, 23, 128][i] }));
       case "list_connections":
-        return [...tools, ...ports.filter((p) => p.pid !== 2407)].map(
-          ({ name, pid, port }, i) => {
-            const bytes_in =
-              (counts.get(pid) ?? 0) + Math.floor((wave(i) * 320000) / (i + 1));
-            counts.set(pid, bytes_in);
-            return {
-              name,
-              pid,
-              local_port: port,
-              local: "127.0.0.1:" + port,
-              remote:
-                i < 2 || pid === 2401 || pid === 2402
-                  ? "192.0.2." + (i + 1) + ":443"
-                  : "127.0.0.1:" + (59000 + i),
-              bytes_in,
-              bytes_out: Math.floor(bytes_in * (i % 2 ? 1.7 : 0.24)),
-            };
-          },
-        );
+        return [
+          ...tools,
+          ...ports.filter((p) => p.pid !== 2407),
+          { name: "ssh", pid: 8100, port: 54021 },
+          { name: "Google Drive", pid: 8101, port: 54023 },
+        ].map(({ name, pid, port }, i) => {
+          const bytes_in =
+            (counts.get(pid) ?? 0) + Math.floor((wave(i) * 320000) / (i + 1));
+          counts.set(pid, bytes_in);
+          return {
+            name,
+            pid,
+            local_port: port,
+            local: "127.0.0.1:" + port,
+            remote:
+              pid === 8100
+                ? "203.0.113.10:22"
+                : pid === 8101
+                  ? "198.51.100.8:443"
+                  : i < 2 || pid === 2401 || pid === 2402
+                    ? "192.0.2." + (i + 1) + ":443"
+                    : "127.0.0.1:" + (59000 + i),
+            bytes_in,
+            bytes_out: Math.floor(bytes_in * (i % 2 ? 1.7 : 0.24)),
+          };
+        });
       case "list_tunnels":
         return [
           {

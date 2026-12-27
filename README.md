@@ -1,10 +1,21 @@
 # AgentMeter
 
-A macOS desktop utility built with Svelte 5, Tauri 2 and Rust.
+AgentMeter is a macOS desktop app for tracking AI coding costs, turn speeds, local development servers and TCP traffic. It uses Svelte 5, Tauri 2 and Rust.
+
+## Ports and remote connections
+
+**Ports** lists recognized AI agents, development tools, remote clients and cloud storage clients. Filter by category, process, PID, port or IP. Select **Traffic** next to a peer to follow that connection. **Traffic** without a filter still includes other applications for bandwidth troubleshooting.
+
+- **Agents** includes Codex, Claude, Cursor, Ollama and other recognized clients.
+- **Dev tools** includes T3 Code, editors, language runtimes, containers and databases. A runtime name alone cannot identify the project.
+- **VPS / SSH** matches remote clients such as SSH and SFTP, remote port 22 and exact server IPs saved in Network. These are hints. SSH can also connect to a computer on your LAN.
+- **Cloud storage** matches recognized clients such as Google Drive, Dropbox, OneDrive and rclone. An HTTPS connection from a browser does not reveal the storage account.
+
+While the app runs, it keeps up to 30 recently disconnected SSH and storage endpoints in memory for 30 minutes. Switching modes clears this history. This view uses local socket metadata and performs no remote probes. Only the separate Network server checks initiate SSH connections.
 
 ## Quick demo
 
-Open **AgentMeter** and click **Start demo**. All four views use simulated data in this mode. Stop removes a simulated process, server checks return sample reports, and demo settings stay separate from saved pins and hosts. The native idle notification service continues running in the background.
+From the project directory, run `bun install` and `bun run dev` to try simulated data in a browser. In the macOS app, click **Start demo**. All four views use simulated data in this mode. Stop removes a simulated process, server checks return sample reports, and demo settings stay separate from saved pins and hosts. The native idle notification service continues running in the background.
 
 1. **Agents** shows combined TCP throughput and per-tool process activity. Expand a row to see PIDs and sockets. Open **Session audit** after a few seconds to compare transfer speeds or copy CSV.
 2. **Ports** lets you pin a port, filter listeners and inspect the owning PID. Click **Traffic** beside port 4321.

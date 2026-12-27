@@ -6,9 +6,10 @@
   import { advance, type Audit } from "./audit";
   import { size } from "./rates";
 
-  type Flow = Connection & { id: string; rateIn: number; rateOut: number };
+  import type { Flow, Focus } from "./ports";
 
   let {
+    onSample,
     listeners,
     watch,
     invoke,
@@ -18,13 +19,14 @@
     focus,
     clearFocus,
   }: {
+    onSample: (flows: Flow[], tools: Agent[]) => void;
     listeners: Listener[];
     watch: (l: Listener) => void;
     invoke: Request;
     view: string;
     demo: boolean;
     query: string;
-    focus: { pid: number; port: number } | null;
+    focus: Focus | null;
     clearFocus: () => void;
   } = $props();
 
@@ -45,7 +47,11 @@
   let shown = $derived(
     flows
       .filter(
-        (f) => !focus || (f.pid === focus.pid && f.local_port === focus.port),
+        (f) =>
+          !focus ||
+          (f.pid === focus.pid &&
+            f.local_port === focus.port &&
+            (!focus.remote || f.remote === focus.remote)),
       )
       .filter((f) =>
         `${f.name} ${f.pid} ${f.local} ${f.remote}`
@@ -100,6 +106,7 @@
         );
       }
       last = at;
+      onSample(flows, processes);
       tools = processes;
       samples++;
       previous = next;
@@ -130,6 +137,9 @@
   });
 </script>
 
+{#if view === "Ports" && error}<p class="bad" role="alert">
+    Connection sample failed · {error}
+  </p>{/if}
 {#if view === "Agents" || view === "Traffic"}
   {#if error}<p class="bad" role="alert">{error}</p>{/if}
   {#if view === "Agents"}
@@ -149,7 +159,9 @@
       <span class="in">← {size(totalIn)} in</span>
       <span class="out">{size(totalOut)} out →</span>
       {#if focus}<button onclick={clearFocus}>
-          Port {focus.port} only ✕
+          {focus.remote
+            ? "Peer " + focus.remote
+            : "Port " + focus.port + " only"} ✕
         </button>{/if}
     </p>
     {#if shown.length > 40}<small>
